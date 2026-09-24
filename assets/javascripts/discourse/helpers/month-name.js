@@ -1,7 +1,3 @@
-import { registerRawHelper } from "discourse-common/lib/helpers";
-
-registerRawHelper("month-name", monthName);
-
 export default function monthName(month) {
   const months = [
     "January", "February", "March", "April", "May", "June",

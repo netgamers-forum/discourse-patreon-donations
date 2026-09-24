@@ -1,6 +1,4 @@
-import { registerUnbound } from "discourse-common/lib/helpers";
-
-registerUnbound("format-datetime", function(isoString) {
+export default function formatDatetime(isoString) {
   if (!isoString) return "";
 
   const date = new Date(isoString);
@@ -14,4 +12,4 @@ registerUnbound("format-datetime", function(isoString) {
     minute: "2-digit",
     timeZoneName: "short"
   });
-});
+}

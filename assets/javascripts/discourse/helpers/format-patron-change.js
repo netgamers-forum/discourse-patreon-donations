@@ -1,7 +1,6 @@
-import { registerUnbound } from "discourse-common/lib/helpers";
 import { htmlSafe } from "@ember/template";
 
-registerUnbound("format-patron-change", function(joined, left) {
+export default function formatPatronChange(joined, left) {
   if ((joined === null || joined === undefined) && (left === null || left === undefined)) {
     return htmlSafe('<span class="change-neutral">N/A</span>');
   }
@@ -13,4 +12,4 @@ registerUnbound("format-patron-change", function(joined, left) {
   const leftHtml = `<span class="change-negative">-${l}</span>`;
 
   return htmlSafe(`${joinedHtml} / ${leftHtml}`);
-});
+}
