@@ -32,7 +32,7 @@ A Discourse plugin that displays Patreon campaign statistics on a read-only page
 ## Technology Stack
 
 **Backend**: Ruby on Rails (Discourse framework), PostgreSQL, Redis, Sidekiq
-**Frontend**: Ember.js, Handlebars templates, SCSS
+**Frontend**: Ember.js, Glimmer templates (.gjs, not .hbs), SCSS
 **External API**: Patreon API v2, OAuth 2.0
 
 ## Implementation Approach

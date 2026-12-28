@@ -1,17 +1,22 @@
-import DiscourseRoute from "discourse/routes/discourse";
+import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
-export default DiscourseRoute.extend({
+import DiscourseRoute from "discourse/routes/discourse";
+
+export default class PatreonStatsRoute extends DiscourseRoute {
+  @service currentUser;
+  @service router;
+
   beforeModel() {
     if (!this.currentUser) {
-      this.replaceWith("login");
+      this.router.replaceWith("login");
     }
-  },
+  }
 
   model() {
     return ajax("/patreon-stats.json").catch(error => {
       if (error.jqXHR && error.jqXHR.status === 403) {
-        this.replaceWith("discovery");
+        this.router.replaceWith("discovery");
         return { error: true, message: "You are not authorized to view this page." };
       }
       popupAjaxError(error);
@@ -21,4 +26,4 @@ export default DiscourseRoute.extend({
       };
     });
   }
-});
+}
